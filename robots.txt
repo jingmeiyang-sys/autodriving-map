@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jingmeiyang-sys.github.io/autodriving-map/sitemap.xml
