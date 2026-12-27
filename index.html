@@ -26,12 +26,17 @@
   --c-meituan:#ca8a04; --c-jd:#e1251b; --c-cainiao:#0284c7;
   --none:#d4dade;
   --radius:14px; --shadow:0 1px 2px rgba(16,24,32,.06),0 4px 14px rgba(16,24,32,.05);
+  /* 顶部蓝底渐变上的玻璃胶囊控件（账号按钮）：半透明白＋细描边＋99px 圆角，胶囊内深色文字 */
+  --glass:rgba(255,255,255,.22); --glass-2:rgba(255,255,255,.34); --glass-line:rgba(255,255,255,.5);
+  --glass-ink:var(--ink); --glass-dim:rgba(255,255,255,.88);
 }
 :root[data-theme="dark"]{
   --bg:#0d1226; --paper:#151b36; --ink:#e7ebfb; --ink-dim:#a6b0d4; --ink-faint:#7f89ad;
   --line:#252e54; --line-strong:#35406e; --accent:#8ba1ee; --accent-2:#57c878; --chip:#1b2344; --chip-on:#e7ebfb;
   --chip-on-ink:#10152e; --tip-bg:#e7ebfb; --tip-ink:#10152e; --warn:#e0a04a; --none:#2a3355;
   --shadow:0 1px 2px rgba(0,0,0,.4);
+  --glass:rgba(255,255,255,.09); --glass-2:rgba(255,255,255,.16); --glass-line:rgba(255,255,255,.22);
+  --glass-ink:var(--ink); --glass-dim:var(--ink-dim);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -51,7 +56,7 @@ a{color:inherit}
 .brand-mark{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;background:var(--accent-2);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px}
 .brand b{font-size:16.5px;display:block;line-height:1.2}
 .brand small{color:var(--ink-faint);font-size:11.5px}
-nav.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+nav.tabs{display:flex;gap:2px;margin-left:0;overflow-x:auto}
 nav.tabs button{padding:8px 13px;border-radius:9px;font-size:14px;color:var(--ink-dim);white-space:nowrap}
 nav.tabs button.on{background:var(--paper);color:var(--ink);font-weight:650;border-radius:99px;box-shadow:var(--shadow)}
 nav.tabs button:hover{color:var(--ink)}
@@ -78,11 +83,13 @@ nav.tabs button:hover{color:var(--ink)}
 .tools button{padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;color:var(--ink-dim)}
 .tools button:hover{border-color:var(--line-strong);color:var(--ink)}
 .tmenu{position:relative}
-.tmenu .tbtn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--ink)}
-.tmenu .tbtn:hover{color:var(--accent);border-color:transparent}
-.tmenu .tbtn .av{width:20px;height:20px;border-radius:50%;background:var(--chip-on);color:var(--chip-on-ink);font-style:normal;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
-.tmenu .tbtn .car{font-size:10px;color:var(--ink-faint);transition:transform .15s}
-.tmenu.open .tbtn{border-color:var(--accent);color:var(--ink);background:var(--paper)}
+.tmenu .tbtn{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--glass-line);border-radius:99px;background:var(--glass);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(30,48,140,.10);font-size:15px;font-weight:700;color:var(--glass-ink)}
+.tmenu .tbtn:hover{background:var(--glass-2)}
+.tmenu .tbtn .av{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.96);color:#4b5bd8;font-style:normal;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.tmenu .tbtn .car{font-size:11px;color:var(--glass-dim);transition:transform .15s}
+.tmenu.open .tbtn{border-color:var(--line);background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] .tmenu .tbtn{box-shadow:none}
+:root[data-theme="dark"] .tmenu.open .tbtn{border-color:var(--accent)}
 .tmenu.open .tbtn .car{transform:rotate(180deg);color:var(--accent)}
 .tmenu .tdrop{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:70;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.14);min-width:190px;padding:8px}
 .tmenu.open .tdrop{display:block}
@@ -104,8 +111,8 @@ nav.tabs button:hover{color:var(--ink)}
 .head-stack nav.tabs button.on,.head-stack nav.tabs button.on:hover{color:var(--ink)}
 .head-stack .tools button{color:var(--hd-dim);border-color:rgba(255,255,255,.35)}
 .head-stack .tools button:hover{color:var(--hd-ink);border-color:rgba(255,255,255,.72)}
-.head-stack .tmenu .tbtn,.head-stack .tmenu .tbtn:hover{color:var(--hd-ink)}
-.head-stack .tmenu .tbtn .car{color:var(--hd-dim)}
+.head-stack .tmenu .tbtn,.head-stack .tmenu .tbtn:hover{color:var(--glass-ink);border-color:var(--glass-line)}
+.head-stack .tmenu .tbtn .car{color:var(--glass-dim)}
 .head-stack .tmenu.open .tbtn{color:var(--ink)}
 .head-stack .tmenu.open .tbtn .car{color:var(--accent)}
 .head-stack .tdrop a,.head-stack .tdrop button{color:var(--ink)}
@@ -177,9 +184,16 @@ nav.tabs button:hover{color:var(--ink)}
 @media(max-width:1080px){.rh-entries{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){
   .brand small{display:none}
-  .tsearch{order:1;flex:1 1 140px;min-width:120px}
-  .tools{order:2;margin-left:auto}
-  nav.tabs{order:3;flex:1 1 100%;margin-left:0}
+  /* 手机端顶栏：圆形 logo + 搜索框 + 玻璃胶囊账号（J · Jmm ▾）同一行；只收起长品牌名 */
+  .brand{gap:0}
+  .brand span:not(.brand-mark){display:none}
+  /* flex-basis:0 让搜索框先让位给账号胶囊，否则 search 会按内容宽度占满首行、把 tools 挤到下一行 */
+  .tsearch{order:1;flex:1 1 0;min-width:0}
+  .tools{order:2;flex:none;margin-left:0}
+  .head-stack .tmenu .tbtn{padding:4px 10px 4px 4px;gap:6px;font-size:13px}
+  .head-stack .tmenu .tbtn .av{width:26px;height:26px;font-size:12px}
+  .head-stack .tmenu .tbtn .car{font-size:10px}
+  nav.tabs{order:3;flex:1 1 100%;min-width:0;margin-left:0}
   /* topbar 带 backdrop-filter，fixed 以其为包含块；topbar 恒贴视口顶部，JS 写入的视口坐标同样成立 */
   .tsearch .sdrop{position:fixed;left:10px;right:10px;width:auto}
   .rh-card p{font-size:11.5px}
@@ -603,14 +617,18 @@ table.sc tbody.co-grp tr:not(.co-head):hover td{background:color-mix(in srgb,var
 /* ---------- 手机端页眉瘦身：下滑后品牌/搜索随内容滚走，仅留紧凑「视图tabs＋公司筛选」吸顶 ---------- */
 @media(max-width:1079px){
   .hs-brandrow{display:contents}
+  /* 三行结构：第一行＝品牌＋搜索＋账号胶囊（账号必须留在最顶部页眉），第二行＝视图 tabs 左对齐，第三行＝公司筛选。
+     tabs 的 margin-left:auto 会把它推到右侧、并把账号挤到下一行，故此处显式归零。 */
+  .tsearch{order:1;flex:1 1 0;min-width:0;max-width:340px}
+  .tools{order:2;flex:none;margin-left:auto}
+  nav.tabs{order:3;flex:1 1 100%;min-width:0;margin-left:0}
   /* 窄屏没有桌面 layout 的外边距，筛选条自身补回左右 20px，避免「公司筛选」与胶囊贴屏幕边被裁 */
   .filterbar .wrap{padding-left:20px;padding-right:20px}
   .head-stack.compact .hs-brandrow{display:none}
-  .head-stack.compact .topbar .wrap{min-height:0;padding-top:4px;padding-bottom:4px;gap:6px}
+  .head-stack.compact .topbar .wrap{min-height:0;padding-top:4px;padding-bottom:4px;gap:6px;flex-wrap:nowrap}
   .head-stack.compact nav.tabs{order:0;flex:1 1 auto;margin-left:0}
   .head-stack.compact nav.tabs button{padding:6px 10px;font-size:13px;min-height:32px}
-  .head-stack.compact .tools{order:1;margin-left:0}
-  .head-stack.compact .tmenu .tbtn{padding:5px 8px;font-size:13px}
+  .head-stack.compact .tools{order:1;flex:none;margin-left:0}
   .head-stack.compact .filterbar .wrap{padding:5px 20px;gap:6px}
   .head-stack.compact .filterbar .lbl{display:none}
   .head-stack.compact .chip{padding:5px 10px;min-height:30px;font-size:12px}
@@ -619,14 +637,20 @@ table.sc tbody.co-grp tr:not(.co-head):hover td{background:color-mix(in srgb,var
 </style>
 <script>
 /* 访客统计（Umami Cloud）：SITE_ID 为空时完全静默，不加载外部脚本、不产生任何上报。
-   站长访问一次 ?internal=1 即写入本地标记，此后本机所有访问都不上报；后台可再排除自家 IP。 */
+   站长访问一次 ?internal=1 即写入本地标记，此后本机所有访问都不上报；?internal=0 取消。
+   与「机器人行业图谱」(jmm-robot-map) 共用同一 website-id 且同源 localStorage：
+   ?internal=1 同时写 ro_owner / umami.disabled，一次访问即可屏蔽两个站；那边 ?owner=1 也能屏蔽本站。
+   umami.disabled 是 Umami 官方 tracker 自身识别的开关，作为双保险。 */
 (function(){
   var SITE_ID = "d4106107-53b0-4b83-a872-cb9b8c0709f8";
   var HOST = "https://cloud.umami.is/script.js";
-  var INTERNAL_KEY = "jmm_internal";
+  var OWNER_KEYS = ["jmm_internal","ro_owner","umami.disabled"];
   try{
-    if(new URLSearchParams(location.search).get("internal")==="1") localStorage.setItem(INTERNAL_KEY,"1");
-    if(localStorage.getItem(INTERNAL_KEY)==="1") return;
+    var flag = new URLSearchParams(location.search).get("internal");
+    if(flag==="1"||flag==="0"){
+      OWNER_KEYS.forEach(function(k){ if(flag==="1") localStorage.setItem(k,"1"); else localStorage.removeItem(k); });
+    }
+    if(OWNER_KEYS.some(function(k){ return localStorage.getItem(k)==="1"; })) return;
   }catch(e){}
   if(!SITE_ID) return;
 
