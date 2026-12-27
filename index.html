@@ -100,6 +100,8 @@ nav.tabs button:hover{color:var(--ink)}
 .head-stack .brand small{color:var(--hd-dim)}
 .head-stack nav.tabs button{color:var(--hd-dim)}
 .head-stack nav.tabs button:hover{color:var(--hd-ink)}
+/* 选中态是白色胶囊，必须复用浅色面板内的深色文字，否则白底＋--hd-dim 近白字会变成一块空白 */
+.head-stack nav.tabs button.on,.head-stack nav.tabs button.on:hover{color:var(--ink)}
 .head-stack .tools button{color:var(--hd-dim);border-color:rgba(255,255,255,.35)}
 .head-stack .tools button:hover{color:var(--hd-ink);border-color:rgba(255,255,255,.72)}
 .head-stack .tmenu .tbtn,.head-stack .tmenu .tbtn:hover{color:var(--hd-ink)}
@@ -601,13 +603,15 @@ table.sc tbody.co-grp tr:not(.co-head):hover td{background:color-mix(in srgb,var
 /* ---------- 手机端页眉瘦身：下滑后品牌/搜索随内容滚走，仅留紧凑「视图tabs＋公司筛选」吸顶 ---------- */
 @media(max-width:1079px){
   .hs-brandrow{display:contents}
+  /* 窄屏没有桌面 layout 的外边距，筛选条自身补回左右 20px，避免「公司筛选」与胶囊贴屏幕边被裁 */
+  .filterbar .wrap{padding-left:20px;padding-right:20px}
   .head-stack.compact .hs-brandrow{display:none}
   .head-stack.compact .topbar .wrap{min-height:0;padding-top:4px;padding-bottom:4px;gap:6px}
   .head-stack.compact nav.tabs{order:0;flex:1 1 auto;margin-left:0}
   .head-stack.compact nav.tabs button{padding:6px 10px;font-size:13px;min-height:32px}
   .head-stack.compact .tools{order:1;margin-left:0}
   .head-stack.compact .tmenu .tbtn{padding:5px 8px;font-size:13px}
-  .head-stack.compact .filterbar .wrap{padding:5px 0;gap:6px}
+  .head-stack.compact .filterbar .wrap{padding:5px 20px;gap:6px}
   .head-stack.compact .filterbar .lbl{display:none}
   .head-stack.compact .chip{padding:5px 10px;min-height:30px;font-size:12px}
   .head-stack.compact .fbtn{padding:5px 9px;font-size:12.5px}
